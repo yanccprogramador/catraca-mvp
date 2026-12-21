@@ -6,7 +6,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "seed": "node dist/seed.js",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test --test-force-exit tests/*.test.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.2",
