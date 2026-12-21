@@ -1,6 +1,6 @@
 {
   "features": {
-    "F01": { "status": "pending", "latestEvaluation": null },
+    "F01": { "status": "approved", "latestEvaluation": "docs/features/f01/evaluation-20261221-1625.md" },
     "F02": { "status": "approved", "latestEvaluation": "docs/features/f02/evaluation-20261221-1511.md" },
     "F03": { "status": "approved", "latestEvaluation": "docs/features/f03/evaluation-20261221-1511.md" },
     "F04": { "status": "approved", "latestEvaluation": "docs/features/f04/evaluation-20261221-1508.md" },
