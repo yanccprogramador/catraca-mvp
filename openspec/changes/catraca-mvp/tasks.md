@@ -16,19 +16,19 @@
 
 ## 3. Wave 2 — F02 e F03 em paralelo
 
-- [ ] 3.1 Implementar F02 em branch e worktree próprios: cadastro, login e logout de participante, sessão e bloqueio da área de organizador; verificar os cenários de `identity-access` que não dependem de evento alheio
-- [ ] 3.2 Implementar F03 em branch e worktree próprios, ao mesmo tempo que F02: criar, editar, publicar e página de gestão; verificar data passada rejeitada, rascunho oculto e publicação
+- [x] 3.1 Implementar F02 em branch e worktree próprios: cadastro, login e logout de participante, sessão e bloqueio da área de organizador; verificar os cenários de `identity-access` que não dependem de evento alheio
+- [x] 3.2 Implementar F03 em branch e worktree próprios, ao mesmo tempo que F02: criar, editar, publicar e página de gestão; verificar data passada rejeitada, rascunho oculto e publicação
 - [ ] 3.3 Abrir PRs de F02 e F03 e verificar no GitHub que o primeiro commit de cada PR é anterior ao último commit do outro
 - [ ] 3.4 Integrar os dois PRs na `main`, resolver conflito se houver, e verificar o critério cross-feature de R13: organizador B, participante e visitante não veem dados do evento de A
-- [ ] 3.5 Avaliar F02 e F03 com agentes de contexto separado, gravar um relatório novo por avaliação e verificar que o relatório mais recente de cada feature aprova o contrato
-- [ ] 3.6 Atualizar `docs/project-state.json` com status e caminho do relatório mais recente de F02 e F03 e verificar que os caminhos existem
+- [x] 3.5 Avaliar F02 e F03 com agentes de contexto separado, gravar um relatório novo por avaliação e verificar que o relatório mais recente de cada feature aprova o contrato
+- [x] 3.6 Atualizar `docs/project-state.json` com status e caminho do relatório mais recente de F02 e F03 e verificar que os caminhos existem
 
 ## 4. Wave 3 — F04 Vitrine, vagas e compra
 
-- [ ] 4.1 Implementar vitrine, compra do participante, ingresso pendente, código único, Meus ingressos e gateway simulado com atualização condicional; verificar compra com final 0001 confirmada em até 5 segundos no modo padrão
-- [ ] 4.2 Garantir R07 com transação e lock da linha do evento; verificar que 30 compras simultâneas em evento de lotação 5 produzem exatamente 5 sucessos e 25 recusas, em duas rodadas
-- [ ] 4.3 Cobrir recusa do gateway liberando vaga e cartão sem 16 dígitos sem criar ingresso; verificar os dois comportamentos por teste automatizado
-- [ ] 4.4 Avaliar F04 com agente separado, gravar relatório novo e atualizar o estado; verificar que o relatório mais recente aprova o contrato
+- [x] 4.1 Implementar vitrine, compra do participante, ingresso pendente, código único, Meus ingressos e gateway simulado com atualização condicional; verificar compra com final 0001 confirmada em até 5 segundos no modo padrão
+- [x] 4.2 Garantir R07 com transação e lock da linha do evento; verificar que 30 compras simultâneas em evento de lotação 5 produzem exatamente 5 sucessos e 25 recusas, em duas rodadas
+- [x] 4.3 Cobrir recusa do gateway liberando vaga e cartão sem 16 dígitos sem criar ingresso; verificar os dois comportamentos por teste automatizado
+- [x] 4.4 Avaliar F04 com agente separado, gravar relatório novo e atualizar o estado; verificar que o relatório mais recente aprova o contrato
 
 ## 5. Wave 4 — F05, F06 e F07 em paralelo
 
