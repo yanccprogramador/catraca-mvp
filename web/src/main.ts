@@ -6,6 +6,7 @@ import LoginView from "./views/LoginView.vue";
 import LogoutView from "./views/LogoutView.vue";
 import OrganizerEventManageView from "./views/OrganizerEventManageView.vue";
 import OrganizerEventsView from "./views/OrganizerEventsView.vue";
+import MyTicketsView from "./views/MyTicketsView.vue";
 import RegisterView from "./views/RegisterView.vue";
 
 const router = createRouter({
@@ -15,6 +16,7 @@ const router = createRouter({
     { path: "/login", component: LoginView },
     { path: "/register", component: RegisterView },
     { path: "/logout", component: LogoutView },
+    { path: "/me/tickets", component: MyTicketsView },
     { path: "/organizer/events", component: OrganizerEventsView },
     { path: "/organizer/events/:id", component: OrganizerEventManageView },
   ],

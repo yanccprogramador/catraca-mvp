@@ -8,6 +8,7 @@ import {
   updateEvent,
 } from "../repositories/eventRepository.js";
 import { countOccupiedSeats } from "../repositories/ticketRepository.js";
+import { availableSeatsFor } from "./purchaseService.js";
 import type { EventRecord, OrganizerEvent, PublicEvent, SessionUser } from "../types.js";
 
 export type EventInput = {
@@ -18,7 +19,7 @@ export type EventInput = {
   priceCents: number;
 };
 
-function toPublicEvent(event: EventRecord): PublicEvent {
+function toPublicEvent(event: EventRecord, availableSeats: number): PublicEvent {
   return {
     id: event.id,
     name: event.name,
@@ -26,11 +27,13 @@ function toPublicEvent(event: EventRecord): PublicEvent {
     location: event.location,
     capacity: event.capacity,
     priceCents: event.priceCents,
+    availableSeats,
   };
 }
 
-function toOrganizerEvent(event: EventRecord): OrganizerEvent {
-  return { ...toPublicEvent(event), status: event.status };
+async function toOrganizerEvent(event: EventRecord): Promise<OrganizerEvent> {
+  const availableSeats = event.status === "cancelled" ? 0 : await availableSeatsFor(event.id);
+  return { ...toPublicEvent(event, availableSeats), status: event.status };
 }
 
 function assertFutureStart(startsAt: Date): void {
@@ -68,12 +71,14 @@ export async function createEvent(organizer: SessionUser, input: EventInput): Pr
 
 export async function listStorefrontEvents(): Promise<PublicEvent[]> {
   const events = await listPublishedEvents();
-  return events.map(toPublicEvent);
+  return Promise.all(
+    events.map(async (event) => toPublicEvent(event, await availableSeatsFor(event.id))),
+  );
 }
 
 export async function listOwnEvents(organizer: SessionUser): Promise<OrganizerEvent[]> {
   const events = await listEventsByOrganizer(organizer.id);
-  return events.map(toOrganizerEvent);
+  return Promise.all(events.map(toOrganizerEvent));
 }
 
 export async function getOwnEvent(organizer: SessionUser, eventId: string): Promise<OrganizerEvent> {

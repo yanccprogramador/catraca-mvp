@@ -16,6 +16,7 @@ export type PublicEvent = {
   location: string;
   capacity: number;
   priceCents: number;
+  availableSeats: number;
 };
 
 export type OrganizerEvent = PublicEvent & {

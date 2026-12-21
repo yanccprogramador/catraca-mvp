@@ -19,3 +19,13 @@ export async function requireOrganizer(request: FastifyRequest, reply: FastifyRe
     return reply.code(403).send({ error: "forbidden" });
   }
 }
+
+export async function requireParticipant(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await loadSessionUser(request);
+  if (!request.user) {
+    return reply.code(401).send({ error: "unauthenticated" });
+  }
+  if (request.user.role !== "participant") {
+    return reply.code(403).send({ error: "forbidden" });
+  }
+}

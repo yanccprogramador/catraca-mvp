@@ -3,6 +3,7 @@ import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import { registerAuthRoutes } from "./routes/authRoutes.js";
 import { eventRoutes } from "./routes/eventRoutes.js";
+import { purchaseRoutes } from "./routes/purchaseRoutes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: false });
@@ -19,6 +20,7 @@ export async function buildApp() {
   app.get("/health", async () => ({ ok: true }));
   await registerAuthRoutes(app);
   await app.register(eventRoutes);
+  await app.register(purchaseRoutes);
 
   return app;
 }
