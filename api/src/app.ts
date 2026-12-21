@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import { registerAuthRoutes } from "./routes/authRoutes.js";
+import { checkinRoutes } from "./routes/checkinRoutes.js";
 import { eventRoutes } from "./routes/eventRoutes.js";
 import { partnerRoutes } from "./routes/partnerRoutes.js";
 import { purchaseRoutes } from "./routes/purchaseRoutes.js";
@@ -23,6 +24,7 @@ export async function buildApp() {
   await app.register(eventRoutes);
   await app.register(purchaseRoutes);
   await app.register(partnerRoutes);
+  await app.register(checkinRoutes);
 
   return app;
 }

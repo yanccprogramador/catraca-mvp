@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
-import { apiFetch, type OrganizerEvent } from "../api";
+import { apiFetch, type CheckInResponse, type OrganizerEvent } from "../api";
 
 const route = useRoute();
 const event = ref<OrganizerEvent | null>(null);
@@ -11,6 +11,9 @@ const startsAt = ref("");
 const location = ref("");
 const capacity = ref(1);
 const price = ref(1);
+const checkInCode = ref("");
+const checkInMessage = ref("");
+const checkInAllowed = ref(false);
 
 function toLocalInput(iso: string) {
   const date = new Date(iso);
@@ -63,6 +66,24 @@ async function publish() {
   await load();
 }
 
+async function checkIn() {
+  checkInMessage.value = "";
+  const { response, body } = await apiFetch(`/api/organizer/events/${route.params.id}/check-in`, {
+    method: "POST",
+    body: JSON.stringify({ code: checkInCode.value }),
+  });
+  if (!response.ok) {
+    checkInMessage.value = "não foi possível fazer o check-in";
+    return;
+  }
+  const result = body as CheckInResponse;
+  checkInMessage.value = result.message;
+  checkInAllowed.value = result.allowed;
+  if (result.allowed) {
+    checkInCode.value = "";
+  }
+}
+
 onMounted(load);
 </script>
 
@@ -87,7 +108,19 @@ onMounted(load);
       </section>
       <section>
         <h3>Check-in</h3>
-        <p>O check-in entra na feature seguinte.</p>
+        <p v-if="event.status === 'cancelled'" role="status">Evento cancelado</p>
+        <form v-else @submit.prevent="checkIn">
+          <label>Código do ingresso <input v-model="checkInCode" required autocomplete="off" /></label>
+          <button type="submit">Validar entrada</button>
+        </form>
+        <p
+          v-if="checkInMessage"
+          role="status"
+          :data-allowed="checkInAllowed"
+          :style="{ color: checkInAllowed ? 'green' : 'crimson' }"
+        >
+          {{ checkInMessage }}
+        </p>
       </section>
       <section>
         <h3>Painel</h3>

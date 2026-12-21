@@ -23,6 +23,12 @@ export type OrganizerEvent = PublicEvent & {
   status: "draft" | "published" | "cancelled";
 };
 
+export type CheckInResponse = {
+  result: "granted" | "already_used" | "not_confirmed" | "event_cancelled" | "invalid";
+  message: string;
+  allowed: boolean;
+};
+
 async function parseBody(response: Response) {
   if (response.status === 204) return null;
   const text = await response.text();
