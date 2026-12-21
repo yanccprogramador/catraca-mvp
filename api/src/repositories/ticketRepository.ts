@@ -81,6 +81,25 @@ export async function findTicketById(id: string): Promise<TicketRecord | null> {
   return result.rows[0] ? toTicket(result.rows[0]) : null;
 }
 
+export async function findTicketByCodeForUpdate(
+  code: string,
+  client: pg.PoolClient,
+): Promise<TicketRecord | null> {
+  const result = await client.query<TicketRow>(
+    `SELECT ${ticketColumns} FROM tickets WHERE code = $1 FOR UPDATE`,
+    [code],
+  );
+  return result.rows[0] ? toTicket(result.rows[0]) : null;
+}
+
+export async function markTicketCheckedIn(ticketId: string, client: pg.PoolClient): Promise<boolean> {
+  const result = await client.query(
+    `UPDATE tickets SET checked_in = true WHERE id = $1 AND checked_in = false`,
+    [ticketId],
+  );
+  return (result.rowCount ?? 0) > 0;
+}
+
 export async function listTicketsByParticipant(participantId: number): Promise<
   Array<TicketRecord & { eventName: string }>
 > {

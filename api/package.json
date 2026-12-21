@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.js",
     "seed": "node dist/seed.js",
     "test": "node --import tsx --test --test-force-exit tests/*.test.ts"

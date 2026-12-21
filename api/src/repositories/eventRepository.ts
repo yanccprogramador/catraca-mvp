@@ -1,3 +1,4 @@
+import type pg from "pg";
 import { query } from "../db.js";
 import type { EventRecord, EventStatus } from "../types.js";
 
@@ -70,6 +71,14 @@ export async function listEventsByOrganizer(organizerId: number): Promise<EventR
 export async function findEventById(id: string): Promise<EventRecord | null> {
   const result = await query<EventRow>(
     `SELECT ${eventColumns} FROM events WHERE id = $1`,
+    [id],
+  );
+  return result.rows[0] ? toEvent(result.rows[0]) : null;
+}
+
+export async function findEventByIdForShare(id: string, client: pg.PoolClient): Promise<EventRecord | null> {
+  const result = await client.query<EventRow>(
+    `SELECT ${eventColumns} FROM events WHERE id = $1 FOR SHARE`,
     [id],
   );
   return result.rows[0] ? toEvent(result.rows[0]) : null;
