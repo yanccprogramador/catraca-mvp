@@ -42,8 +42,8 @@
 
 ## 6. Wave 5 — F08 Painel
 
-- [ ] 6.1 Implementar o painel com confirmados, pendentes, check-ins, vagas disponíveis, receita pelo preço da compra e estornados, somando vitrine e API; verificar o cenário de receita R$ 350,00 após mudança de preço e o painel zerado após cancelamento
-- [ ] 6.2 Avaliar F08 com agente separado, gravar relatório novo e atualizar o estado; verificar que o relatório mais recente aprova o contrato
+- [x] 6.1 Implementar o painel com confirmados, pendentes, check-ins, vagas disponíveis, receita pelo preço da compra e estornados, somando vitrine e API; verificar o cenário de receita R$ 350,00 após mudança de preço e o painel zerado após cancelamento
+- [x] 6.2 Avaliar F08 com agente separado, gravar relatório novo e atualizar o estado; verificar que o relatório mais recente aprova o contrato
 
 ## 7. Integração e publicação
 
