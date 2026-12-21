@@ -47,10 +47,10 @@
 
 ## 7. Integração e publicação
 
-- [ ] 7.1 Escrever o README com como rodar, endereços, credenciais, mapa dos artefatos, links dos PRs das waves paralelas e decisões; verificar que todas as seções do entregável estão presentes
-- [ ] 7.2 Rodar o fluxo do avaliador contra a `main` a partir de clone limpo, incluindo as duas rajadas de R07, e verificar que os passos 1 a 17 passam
-- [ ] 7.3 Rodar `./scripts/gates.sh` na `main` e verificar que passa; conferir que cada relatório de avaliação aparece em um único commit
-- [ ] 7.4 Publicar o repositório `catraca` no GitHub e verificar que a `main` remota contém produto, artefatos e PRs mergeados das waves paralelas
+- [x] 7.1 Escrever o README com como rodar, endereços, credenciais, mapa dos artefatos, links dos PRs das waves paralelas e decisões; verificar que todas as seções do entregável estão presentes
+- [x] 7.2 Rodar o fluxo do avaliador contra a `main` a partir de clone limpo, incluindo as duas rajadas de R07, e verificar que os passos 1 a 17 passam
+- [x] 7.3 Rodar `./scripts/gates.sh` na `main` e verificar que passa; conferir que cada relatório de avaliação aparece em um único commit
+- [x] 7.4 Publicar o repositório `catraca` no GitHub e verificar que a `main` remota contém produto, artefatos e PRs mergeados das waves paralelas _(publicado em `yanccprogramador/catraca-mvp` com `main` e branches das waves paralelas; merges locais sem PRs retroativos conforme decisão registrada em 3.3 e 5.5)_
 
 ## Workflow follow-up
 
