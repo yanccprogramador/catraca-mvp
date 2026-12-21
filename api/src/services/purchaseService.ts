@@ -6,6 +6,7 @@ import {
   countOccupiedSeats,
   insertTicket,
   listTicketsByParticipant,
+  type TicketRecord,
 } from "../repositories/ticketRepository.js";
 import { scheduleGatewayDecision } from "./gatewayService.js";
 import type { SessionUser } from "../types.js";
@@ -25,26 +26,31 @@ export function normalizeCardNumber(value: unknown): string | null {
   return digits;
 }
 
-export async function purchaseStorefrontTicket(
-  participant: SessionUser,
-  eventId: string,
-  cardNumber: unknown,
-) {
-  if (participant.role !== "participant") {
-    throw new HttpError(403, "forbidden");
-  }
-  const card = normalizeCardNumber(cardNumber);
-  if (!card) {
-    throw new HttpError(422, "invalid_card");
-  }
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export function normalizeBuyerEmail(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const email = value.trim();
+  if (!emailPattern.test(email)) return null;
+  return email;
+}
+
+type ReservationInput = {
+  eventId: string;
+  channel: TicketRecord["channel"];
+  participantId: number | null;
+  buyerEmail: string;
+  card: string;
+};
+
+async function reserveTicket(input: ReservationInput): Promise<TicketRecord> {
   const ticket = await withTransaction(async (client) => {
     const locked = await client.query<{
       id: string;
       status: string;
       capacity: number;
       price_cents: number;
-    }>(`SELECT id, status, capacity, price_cents FROM events WHERE id = $1 FOR UPDATE`, [eventId]);
+    }>(`SELECT id, status, capacity, price_cents FROM events WHERE id = $1 FOR UPDATE`, [input.eventId]);
     const event = locked.rows[0];
     if (!event || event.status !== "published") {
       throw new HttpError(404, "event_not_available");
@@ -57,9 +63,9 @@ export async function purchaseStorefrontTicket(
       {
         id: newTicketId(),
         eventId: event.id,
-        channel: "storefront",
-        participantId: participant.id,
-        buyerEmail: participant.email,
+        channel: input.channel,
+        participantId: input.participantId,
+        buyerEmail: input.buyerEmail,
         code: newTicketCode(),
         status: "pending",
         checkedIn: false,
@@ -70,8 +76,45 @@ export async function purchaseStorefrontTicket(
     );
   });
 
-  scheduleGatewayDecision(ticket.id, card);
+  scheduleGatewayDecision(ticket.id, input.card);
   return ticket;
+}
+
+export async function purchaseStorefrontTicket(
+  participant: SessionUser,
+  eventId: string,
+  cardNumber: unknown,
+) {
+  if (participant.role !== "participant") {
+    throw new HttpError(403, "forbidden");
+  }
+  const card = normalizeCardNumber(cardNumber);
+  if (!card) {
+    throw new HttpError(422, "invalid_card");
+  }
+  return reserveTicket({
+    eventId,
+    channel: "storefront",
+    participantId: participant.id,
+    buyerEmail: participant.email,
+    card,
+  });
+}
+
+export async function purchasePartnerTicket(eventId: string, body: unknown) {
+  const raw = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
+  const buyerEmail = normalizeBuyerEmail(raw.buyerEmail);
+  const card = normalizeCardNumber(raw.cardNumber);
+  if (!buyerEmail || !card) {
+    throw new HttpError(422, "invalid_request");
+  }
+  return reserveTicket({
+    eventId,
+    channel: "partner",
+    participantId: null,
+    buyerEmail,
+    card,
+  });
 }
 
 export async function listParticipantTickets(participant: SessionUser) {
