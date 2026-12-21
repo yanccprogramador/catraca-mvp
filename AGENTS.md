@@ -23,4 +23,4 @@
 - PRD: `docs/prd.md`
 - Estado: `docs/project-state.json`
 - Spec, plano, contrato e avaliações: `docs/features/<id>/`
-- OpenSpec: `openspec/changes/catraca-mvp/`
+- OpenSpec: specs principais em `openspec/specs/`; change arquivada em `openspec/changes/archive/2026-12-21-catraca-mvp/`

@@ -51,7 +51,7 @@ Pré-requisitos: Docker (com Docker Compose) e Node.js 22+.
   - F06: `docs/features/f06/evaluation-20261221-1540.md` (`APROVADO`)
   - F07: `docs/features/f07/evaluation-20261221-1540.md` (`APROVADO`)
   - F08: `docs/features/f08/evaluation-20261221-1550.md` (`APROVADO`)
-- **OpenSpec:** `openspec/changes/catraca-mvp/`
+- **OpenSpec:** specs principais em `openspec/specs/` e change arquivada em `openspec/changes/archive/2026-12-21-catraca-mvp/`
 - **Guia do repositório:** `AGENTS.md` (referenciado por `CLAUDE.md`)
 
 ## Waves paralelas e integração
