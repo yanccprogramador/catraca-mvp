@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import { apiFetch, type OrganizerEvent } from "../api";
 
@@ -11,6 +11,9 @@ const startsAt = ref("");
 const location = ref("");
 const capacity = ref(1);
 const price = ref(1);
+const cancelling = ref(false);
+const cancellationSummary = ref("");
+const isCancelled = computed(() => event.value?.status === "cancelled");
 
 function toLocalInput(iso: string) {
   const date = new Date(iso);
@@ -63,6 +66,23 @@ async function publish() {
   await load();
 }
 
+async function cancelEvent() {
+  if (!window.confirm("Cancelar o evento? Esta ação é irreversível e estorna os ingressos confirmados.")) {
+    return;
+  }
+  cancelling.value = true;
+  const { response, body } = await apiFetch(`/api/organizer/events/${route.params.id}/cancel`, {
+    method: "POST",
+  });
+  cancelling.value = false;
+  if (!response.ok) {
+    error.value = body?.error ?? "não foi possível cancelar";
+    return;
+  }
+  cancellationSummary.value = `Evento cancelado: ${body.refundedTickets} ingresso(s) estornado(s) e ${body.cancelledTickets} cancelado(s).`;
+  await load();
+}
+
 onMounted(load);
 </script>
 
@@ -73,17 +93,31 @@ onMounted(load);
       <h2>Gestão: {{ event.name }}</h2>
       <p>Estado: {{ event.status }}</p>
       <form @submit.prevent="save">
-        <label>Nome <input v-model="name" required /></label>
-        <label>Início <input v-model="startsAt" type="datetime-local" required /></label>
-        <label>Local <input v-model="location" required /></label>
-        <label>Lotação <input v-model.number="capacity" type="number" min="1" required /></label>
-        <label>Preço (R$) <input v-model.number="price" type="number" min="0.01" step="0.01" required /></label>
-        <button type="submit">Salvar</button>
+        <fieldset :disabled="isCancelled">
+          <label>Nome <input v-model="name" required /></label>
+          <label>Início <input v-model="startsAt" type="datetime-local" required /></label>
+          <label>Local <input v-model="location" required /></label>
+          <label>Lotação <input v-model.number="capacity" type="number" min="1" required /></label>
+          <label>Preço (R$) <input v-model.number="price" type="number" min="0.01" step="0.01" required /></label>
+          <button type="submit">Salvar</button>
+        </fieldset>
       </form>
       <button v-if="event.status === 'draft'" type="button" @click="publish">Publicar</button>
       <section>
         <h3>Cancelar</h3>
-        <p>O cancelamento entra na feature seguinte.</p>
+        <template v-if="isCancelled">
+          <p>Evento cancelado. Edição e publicação estão bloqueadas.</p>
+          <p v-if="cancellationSummary">{{ cancellationSummary }}</p>
+        </template>
+        <button
+          v-else-if="event.status === 'published'"
+          type="button"
+          :disabled="cancelling"
+          @click="cancelEvent"
+        >
+          Cancelar evento
+        </button>
+        <p v-else>Só eventos publicados podem ser cancelados.</p>
       </section>
       <section>
         <h3>Check-in</h3>
