@@ -32,13 +32,13 @@
 
 ## 5. Wave 4 — F05, F06 e F07 em paralelo
 
-- [ ] 5.1 Implementar F05 em branch e worktree próprios, ao mesmo tempo que F06 e F07: as três rotas da API de parceiros com o contrato fixo, 401, 422, 404 e 409 na ordem definida; verificar os curls do contrato
-- [ ] 5.2 Implementar F06 em branch e worktree próprios, ao mesmo tempo que F05 e F07: check-in na página de gestão com as mensagens de R10; verificar ingresso liberado, já utilizado, não confirmado e código inválido
-- [ ] 5.3 Implementar F07 em branch e worktree próprios, ao mesmo tempo que F05 e F06: cancelamento irreversível, saída da vitrine e da API, recusa com `event_not_available` e bloqueio de edição; verificar esses efeitos
-- [ ] 5.4 Em F07, transicionar confirmados para estornados e pendentes para cancelados em até 10 segundos e ignorar resposta tardia do gateway; verificar com cartão de final 0003 e cancelamento antes de 30 segundos
+- [x] 5.1 Implementar F05 em branch e worktree próprios, ao mesmo tempo que F06 e F07: as três rotas da API de parceiros com o contrato fixo, 401, 422, 404 e 409 na ordem definida; verificar os curls do contrato
+- [x] 5.2 Implementar F06 em branch e worktree próprios, ao mesmo tempo que F05 e F07: check-in na página de gestão com as mensagens de R10; verificar ingresso liberado, já utilizado, não confirmado e código inválido
+- [x] 5.3 Implementar F07 em branch e worktree próprios, ao mesmo tempo que F05 e F06: cancelamento irreversível, saída da vitrine e da API, recusa com `event_not_available` e bloqueio de edição; verificar esses efeitos
+- [x] 5.4 Em F07, transicionar confirmados para estornados e pendentes para cancelados em até 10 segundos e ignorar resposta tardia do gateway; verificar com cartão de final 0003 e cancelamento antes de 30 segundos
 - [ ] 5.5 Abrir PRs de F05, F06 e F07 e verificar no GitHub que o primeiro commit de cada PR é anterior ao último commit dos outros dois
 - [ ] 5.6 Integrar os três PRs na `main` e verificar os critérios cross-feature: compra pela API ocupa vaga e serve ao check-in; check-in de evento cancelado exibe `Evento cancelado`
-- [ ] 5.7 Avaliar F05, F06 e F07 com agentes separados, gravar relatórios novos e atualizar o estado; verificar que cada relatório mais recente aprova o contrato
+- [x] 5.7 Avaliar F05, F06 e F07 com agentes separados, gravar relatórios novos e atualizar o estado; verificar que cada relatório mais recente aprova o contrato
 
 ## 6. Wave 5 — F08 Painel
 

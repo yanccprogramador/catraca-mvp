@@ -4,9 +4,9 @@
     "F02": { "status": "approved", "latestEvaluation": "docs/features/f02/evaluation-20261221-1511.md" },
     "F03": { "status": "approved", "latestEvaluation": "docs/features/f03/evaluation-20261221-1511.md" },
     "F04": { "status": "approved", "latestEvaluation": "docs/features/f04/evaluation-20261221-1508.md" },
-    "F05": { "status": "pending", "latestEvaluation": null },
-    "F06": { "status": "pending", "latestEvaluation": null },
-    "F07": { "status": "pending", "latestEvaluation": null },
+    "F05": { "status": "approved", "latestEvaluation": "docs/features/f05/evaluation-20261221-1540.md" },
+    "F06": { "status": "approved", "latestEvaluation": "docs/features/f06/evaluation-20261221-1540.md" },
+    "F07": { "status": "approved", "latestEvaluation": "docs/features/f07/evaluation-20261221-1540.md" },
     "F08": { "status": "pending", "latestEvaluation": null }
   }
 }
