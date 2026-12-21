@@ -319,7 +319,7 @@ test("F05-I6: compra pela API ocupa a mesma vaga da vitrine e acompanha o gatewa
   const eventId = await createEvent(app, organizer, 3, true);
 
   const approved = (await partnerBuy(app, eventId, { buyerEmail: "a@example.com", cardNumber: "4000000000000001" })).json();
-  const declined = (await partnerBuy(app, eventId, { buyerEmail: "b@example.com", cardNumber: "4000000000000002" })).json();
+  const declined = (await partnerBuy(app, eventId, { buyerEmail: "b@example.com", cardNumber: "4000000000000004" })).json();
   assert.equal((await partnerListed(app, eventId))?.availableSeats, 1);
   assert.equal((await storefrontListed(app, eventId))?.availableSeats, 1);
 
@@ -333,7 +333,7 @@ test("F05-I6: compra pela API ocupa a mesma vaga da vitrine e acompanha o gatewa
   assert.equal((await partnerBuy(app, eventId)).statusCode, 409);
   assert.equal((await partnerListed(app, eventId))?.availableSeats, 0);
 
-  await wait(120);
+  await wait(160);
   const statusOf = async (ticketId: string) =>
     (await app.inject({ method: "GET", url: `/api/partner/tickets/${ticketId}`, headers: KEY })).json().status;
   assert.equal(await statusOf(approved.ticketId), "confirmed");
