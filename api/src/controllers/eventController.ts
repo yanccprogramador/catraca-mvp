@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { HttpError } from "../httpError.js";
 import {
+  cancelOwnEvent,
   createEvent,
   editOwnEvent,
   getOwnEvent,
@@ -99,6 +100,16 @@ export async function editOrganizerEventController(request: FastifyRequest, repl
   try {
     const event = await editOwnEvent(asOrganizer(request), id, input);
     return reply.send({ event });
+  } catch (error) {
+    return sendError(reply, error);
+  }
+}
+
+export async function cancelOrganizerEventController(request: FastifyRequest, reply: FastifyReply) {
+  const { id } = request.params as { id: string };
+  try {
+    const result = await cancelOwnEvent(asOrganizer(request), id);
+    return reply.send(result);
   } catch (error) {
     return sendError(reply, error);
   }

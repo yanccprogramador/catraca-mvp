@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import {
+  cancelOrganizerEventController,
   createEventController,
   editOrganizerEventController,
   getOrganizerEventController,
@@ -17,4 +18,5 @@ export async function eventRoutes(app: FastifyInstance): Promise<void> {
   app.get("/api/organizer/events/:id", { preHandler: requireOrganizer }, getOrganizerEventController);
   app.patch("/api/organizer/events/:id", { preHandler: requireOrganizer }, editOrganizerEventController);
   app.post("/api/organizer/events/:id/publish", { preHandler: requireOrganizer }, publishOrganizerEventController);
+  app.post("/api/organizer/events/:id/cancel", { preHandler: requireOrganizer }, cancelOrganizerEventController);
 }

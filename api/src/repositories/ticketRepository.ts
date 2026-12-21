@@ -114,6 +114,23 @@ export async function listTicketsByParticipant(participantId: number): Promise<
   return result.rows.map((row) => ({ ...toTicket(row), eventName: row.event_name }));
 }
 
+export async function settleTicketsForCancelledEvent(
+  eventId: string,
+  client: pg.PoolClient,
+): Promise<{ refunded: number; cancelled: number }> {
+  const result = await client.query<{ status: TicketStatus }>(
+    `UPDATE tickets
+     SET status = CASE WHEN status = 'confirmed' THEN 'refunded' ELSE 'cancelled' END
+     WHERE event_id = $1 AND status IN ('pending', 'confirmed')
+     RETURNING status`,
+    [eventId],
+  );
+  return {
+    refunded: result.rows.filter((row) => row.status === "refunded").length,
+    cancelled: result.rows.filter((row) => row.status === "cancelled").length,
+  };
+}
+
 export async function applyGatewayDecision(
   ticketId: string,
   status: "confirmed" | "declined",
