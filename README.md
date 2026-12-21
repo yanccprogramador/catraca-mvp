@@ -44,6 +44,7 @@ Pré-requisitos: Docker (com Docker Compose) e Node.js 22+.
 - **PRD:** `docs/prd.md`
 - **Estado das features:** `docs/project-state.json`
 - **Specs, planos, contratos e avaliações:** `docs/features/f01/` a `docs/features/f08/`
+  - F01: `docs/features/f01/evaluation-20261221-1625.md` (`APROVADO`)
   - F02: `docs/features/f02/evaluation-20261221-1511.md` (`APROVADO`)
   - F03: `docs/features/f03/evaluation-20261221-1511.md` (`APROVADO`)
   - F04: `docs/features/f04/evaluation-20261221-1508.md` (`APROVADO`)
@@ -56,9 +57,10 @@ Pré-requisitos: Docker (com Docker Compose) e Node.js 22+.
 
 ## Waves paralelas e integração
 
-- **Wave 2 (F02 + F03 em paralelo):** desenvolvidas em worktrees e branches próprios (`feat/f02-identity` e `feat/f03-events`) e integradas na `main` via commits de merge `809c8d0` e `4392450`.
-- **Wave 4 (F05 + F06 + F07 em paralelo):** desenvolvidas simultaneamente em worktrees e branches próprios — [`feat/f05-partner-api`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f05-partner-api), [`feat/f06-checkin`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f06-checkin) e [`feat/f07-cancellation`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f07-cancellation) — e integradas na `main` via merges `1ba3a39`, `a4f9618` e `6593cea`.
-- **Decisão sobre PRs:** como a integração das waves foi concluída por merge local antes da autenticação do `gh` CLI, o GitHub não permite abrir PRs retroativos sem reescrever a `main`. Optou-se por manter o histórico da `main` intacto (sem force push), preservando os commits de merge e as branches publicadas no repositório remoto [`yanccprogramador/catraca-mvp`](https://github.com/yanccprogramador/catraca-mvp).
+- **Wave 2 (F02 + F03):** desenvolvidas em branches próprios — [`feat/f02-identity`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f02-identity) e [`feat/f03-events`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f03-events) — e integradas na `main` por merge local, nos commits `809c8d0` e `4392450`.
+- **Wave 4 (F05 + F06 + F07):** desenvolvidas em branches próprios — [`feat/f05-partner-api`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f05-partner-api), [`feat/f06-checkin`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f06-checkin) e [`feat/f07-cancellation`](https://github.com/yanccprogramador/catraca-mvp/tree/feat/f07-cancellation) — e integradas na `main` por merge local, nos commits `1ba3a39`, `a4f9618` e `6593cea`.
+- **Paralelismo não comprovado pelos commits:** os branches foram criados a partir da mesma base para trabalho paralelo, mas os timestamps dos commits não mostram a sobreposição exigida. Na wave 2, o primeiro commit de F03 (14:52:49) é posterior ao último de F02 (14:45:30). Na wave 4, o primeiro commit de F06 (15:42:07) é posterior ao último de F05 (15:39:41) e de F07 (15:42:00). Não reescrevemos datas nem a `main` para forçar essa ordem.
+- **Sem PRs no GitHub:** a integração foi feita por merge local antes de o `gh` estar autenticado, e a `main` já continha os branches quando tentamos abrir PRs. O GitHub recusa PR sem commits novos (`No commits between main and feat/...`). Por isso os PRs não existem, e não há links de PR listados. Os branches continuam publicados no repositório [`yanccprogramador/catraca-mvp`](https://github.com/yanccprogramador/catraca-mvp).
 
 ## Decisões técnicas
 
