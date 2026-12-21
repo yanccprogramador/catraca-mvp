@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import { registerAuthRoutes } from "./routes/authRoutes.js";
+import { registerOrganizerRoutes } from "./routes/organizerRoutes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: false });
@@ -16,6 +17,7 @@ export async function buildApp() {
 
   app.get("/health", async () => ({ ok: true }));
   await registerAuthRoutes(app);
+  await registerOrganizerRoutes(app);
 
   return app;
 }

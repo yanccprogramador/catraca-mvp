@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pool } from "../src/db.js";
 import { seed } from "../src/seed.js";
 import { buildApp } from "../src/app.js";
 
@@ -98,8 +97,4 @@ test("login da seed autentica o organizador A", async () => {
   assert.equal(me.statusCode, 200);
   assert.equal(me.json().email, "org-a@catraca.local");
   await app.close();
-});
-
-test.after(async () => {
-  await pool.end();
 });
