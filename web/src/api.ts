@@ -29,6 +29,15 @@ export type CheckInResponse = {
   allowed: boolean;
 };
 
+export type EventDashboard = {
+  confirmed: number;
+  pending: number;
+  checkedIn: number;
+  availableSeats: number;
+  revenueCents: number;
+  refunded: number;
+};
+
 async function parseBody(response: Response) {
   if (response.status === 204) return null;
   const text = await response.text();

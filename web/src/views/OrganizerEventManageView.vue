@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
-import { apiFetch, type CheckInResponse, type OrganizerEvent } from "../api";
+import { apiFetch, type CheckInResponse, type EventDashboard, type OrganizerEvent } from "../api";
 
 const route = useRoute();
 const event = ref<OrganizerEvent | null>(null);
+const dashboard = ref<EventDashboard | null>(null);
 const error = ref("");
 const name = ref("");
 const startsAt = ref("");
@@ -24,9 +25,24 @@ function toLocalInput(iso: string) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+function formatBrl(cents: number) {
+  return (cents / 100).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+}
+
+async function loadDashboard() {
+  const { response, body } = await apiFetch(`/api/organizer/events/${route.params.id}/dashboard`);
+  if (response.ok) {
+    dashboard.value = body as EventDashboard;
+  }
+}
+
 async function load() {
   error.value = "";
   event.value = null;
+  dashboard.value = null;
   const { response, body } = await apiFetch(`/api/organizer/events/${route.params.id}`);
   if (!response.ok) {
     error.value = "evento indisponível";
@@ -38,6 +54,7 @@ async function load() {
   location.value = body.event.location;
   capacity.value = body.event.capacity;
   price.value = body.event.priceCents / 100;
+  await loadDashboard();
 }
 
 async function save() {
@@ -84,6 +101,7 @@ async function checkIn() {
   checkInAllowed.value = result.allowed;
   if (result.allowed) {
     checkInCode.value = "";
+    await loadDashboard();
   }
 }
 
@@ -158,7 +176,21 @@ onMounted(load);
       </section>
       <section>
         <h3>Painel</h3>
-        <p>O painel entra na feature seguinte.</p>
+        <dl v-if="dashboard">
+          <dt>Confirmados</dt>
+          <dd>{{ dashboard.confirmed }}</dd>
+          <dt>Pendentes</dt>
+          <dd>{{ dashboard.pending }}</dd>
+          <dt>Check-ins</dt>
+          <dd>{{ dashboard.checkedIn }}</dd>
+          <dt>Vagas disponíveis</dt>
+          <dd>{{ dashboard.availableSeats }}</dd>
+          <dt>Receita</dt>
+          <dd>{{ formatBrl(dashboard.revenueCents) }}</dd>
+          <dt>Estornados</dt>
+          <dd>{{ dashboard.refunded }}</dd>
+        </dl>
+        <p v-else>Carregando painel...</p>
       </section>
     </template>
   </section>

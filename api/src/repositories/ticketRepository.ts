@@ -147,3 +147,39 @@ export async function applyGatewayDecision(
     [ticketId, status],
   );
 }
+
+export type EventDashboardCounts = {
+  confirmed: number;
+  pending: number;
+  checkedIn: number;
+  revenueCents: number;
+  refunded: number;
+};
+
+export async function getEventDashboardCounts(eventId: string): Promise<EventDashboardCounts> {
+  const result = await query<{
+    confirmed: string;
+    pending: string;
+    checked_in: string;
+    revenue_cents: string;
+    refunded: string;
+  }>(
+    `SELECT
+       COUNT(*) FILTER (WHERE status = 'confirmed')::text AS confirmed,
+       COUNT(*) FILTER (WHERE status = 'pending')::text AS pending,
+       COUNT(*) FILTER (WHERE checked_in = true)::text AS checked_in,
+       COALESCE(SUM(price_cents) FILTER (WHERE status = 'confirmed'), 0)::text AS revenue_cents,
+       COUNT(*) FILTER (WHERE status = 'refunded')::text AS refunded
+     FROM tickets
+     WHERE event_id = $1`,
+    [eventId],
+  );
+  const row = result.rows[0];
+  return {
+    confirmed: Number(row?.confirmed ?? 0),
+    pending: Number(row?.pending ?? 0),
+    checkedIn: Number(row?.checked_in ?? 0),
+    revenueCents: Number(row?.revenue_cents ?? 0),
+    refunded: Number(row?.refunded ?? 0),
+  };
+}
