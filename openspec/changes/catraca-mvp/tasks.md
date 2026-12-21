@@ -11,8 +11,8 @@
 
 - [x] 2.1 Criar o esqueleto Fastify em TypeScript, o frontend Vue com TypeScript, Docker Compose com PostgreSQL e scripts `up.sh`, `down.sh` e `gates.sh`; verificar que os três scripts existem e são executáveis
 - [x] 2.2 Implementar schema inicial e seed idempotente com organizador A, organizador B e participante; verificar que rodar a seed duas vezes não falha e não duplica as contas
-- [ ] 2.3 Fazer `./scripts/up.sh` subir o processo e responder em `$WEB`/`$API`, e `./scripts/down.sh` encerrar portas e containers; verificar subida, derrubada e nova subida a partir de clone limpo
-- [ ] 2.4 Incluir nos gates um teste automatizado mínimo do harness e verificar que `./scripts/gates.sh` passa
+- [x] 2.3 Fazer `./scripts/up.sh` subir o processo e responder em `$WEB`/`$API`, e `./scripts/down.sh` encerrar portas e containers; verificar subida, derrubada e nova subida a partir de clone limpo
+- [x] 2.4 Incluir nos gates um teste automatizado mínimo do harness e verificar que `./scripts/gates.sh` passa
 
 ## 3. Wave 2 — F02 e F03 em paralelo
 
