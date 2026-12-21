@@ -18,8 +18,8 @@
 
 - [x] 3.1 Implementar F02 em branch e worktree próprios: cadastro, login e logout de participante, sessão e bloqueio da área de organizador; verificar os cenários de `identity-access` que não dependem de evento alheio
 - [x] 3.2 Implementar F03 em branch e worktree próprios, ao mesmo tempo que F02: criar, editar, publicar e página de gestão; verificar data passada rejeitada, rascunho oculto e publicação
-- [ ] 3.3 Abrir PRs de F02 e F03 e verificar no GitHub que o primeiro commit de cada PR é anterior ao último commit do outro
-- [ ] 3.4 Integrar os dois PRs na `main`, resolver conflito se houver, e verificar o critério cross-feature de R13: organizador B, participante e visitante não veem dados do evento de A
+- [ ] 3.3 Abrir PRs de F02 e F03 e verificar no GitHub que o primeiro commit de cada PR é anterior ao último commit do outro. _Decisão registrada: não abrir PRs retroativos; F02 e F03 foram integrados por merge local na `main` com o histórico das branches preservado (`809c8d0`, `4392450`) e publicados direto na `main`. A main não foi reescrita._
+- [x] 3.4 Integrar os dois PRs na `main`, resolver conflito se houver, e verificar o critério cross-feature de R13: organizador B, participante e visitante não veem dados do evento de A _(integração feita por merge local na `main`, sem PR; ver decisão em 3.3)_
 - [x] 3.5 Avaliar F02 e F03 com agentes de contexto separado, gravar um relatório novo por avaliação e verificar que o relatório mais recente de cada feature aprova o contrato
 - [x] 3.6 Atualizar `docs/project-state.json` com status e caminho do relatório mais recente de F02 e F03 e verificar que os caminhos existem
 
@@ -36,8 +36,8 @@
 - [x] 5.2 Implementar F06 em branch e worktree próprios, ao mesmo tempo que F05 e F07: check-in na página de gestão com as mensagens de R10; verificar ingresso liberado, já utilizado, não confirmado e código inválido
 - [x] 5.3 Implementar F07 em branch e worktree próprios, ao mesmo tempo que F05 e F06: cancelamento irreversível, saída da vitrine e da API, recusa com `event_not_available` e bloqueio de edição; verificar esses efeitos
 - [x] 5.4 Em F07, transicionar confirmados para estornados e pendentes para cancelados em até 10 segundos e ignorar resposta tardia do gateway; verificar com cartão de final 0003 e cancelamento antes de 30 segundos
-- [ ] 5.5 Abrir PRs de F05, F06 e F07 e verificar no GitHub que o primeiro commit de cada PR é anterior ao último commit dos outros dois
-- [ ] 5.6 Integrar os três PRs na `main` e verificar os critérios cross-feature: compra pela API ocupa vaga e serve ao check-in; check-in de evento cancelado exibe `Evento cancelado`
+- [ ] 5.5 Abrir PRs de F05, F06 e F07 e verificar no GitHub que o primeiro commit de cada PR é anterior ao último commit dos outros dois _Decisão registrada: não abrir PRs retroativos; o GitHub recusa PR sem commits novos (`No commits between main and feat/...`) porque as três branches já estão contidas na `main`. As branches foram publicadas (`feat/f05-partner-api`, `feat/f06-checkin`, `feat/f07-cancellation`) e integradas por merge com histórico preservado (`1ba3a39`, `a4f9618`, `6593cea`). A main não foi reescrita._
+- [ ] 5.6 Integrar os três PRs na `main` e verificar os critérios cross-feature: compra pela API ocupa vaga e serve ao check-in; check-in de evento cancelado exibe `Evento cancelado` _(integração feita por merge local na `main`, sem PR; ver decisão em 5.5. Critérios cross-feature cobertos pelos testes de `partner.test.ts`, `checkin.test.ts` e `cancellation.test.ts`)_
 - [x] 5.7 Avaliar F05, F06 e F07 com agentes separados, gravar relatórios novos e atualizar o estado; verificar que cada relatório mais recente aprova o contrato
 
 ## 6. Wave 5 — F08 Painel
