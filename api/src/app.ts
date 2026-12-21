@@ -2,7 +2,7 @@ import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import { registerAuthRoutes } from "./routes/authRoutes.js";
-import { registerOrganizerRoutes } from "./routes/organizerRoutes.js";
+import { eventRoutes } from "./routes/eventRoutes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: false });
@@ -15,9 +15,10 @@ export async function buildApp() {
     secret: process.env.SESSION_SECRET ?? "catraca-session",
   });
 
+  app.decorateRequest("user", null);
   app.get("/health", async () => ({ ok: true }));
   await registerAuthRoutes(app);
-  await registerOrganizerRoutes(app);
+  await app.register(eventRoutes);
 
   return app;
 }

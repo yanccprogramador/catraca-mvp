@@ -21,6 +21,7 @@ watch(() => route.fullPath, refreshSession);
       <router-link to="/">Vitrine</router-link>
       <router-link v-if="!user" to="/login">Entrar</router-link>
       <router-link v-if="!user" to="/register">Cadastrar</router-link>
+      <router-link v-if="user?.role === 'organizer'" to="/organizer/events">Meus eventos</router-link>
       <router-link v-if="user" to="/logout">Sair</router-link>
       <span v-if="user">{{ user.name }}</span>
     </nav>

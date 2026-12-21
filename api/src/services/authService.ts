@@ -98,3 +98,5 @@ export async function getSessionUser(sessionId: string | undefined): Promise<Pub
   const user = await findUserBySessionId(sessionId);
   return user ? toPublicUser(user) : null;
 }
+
+export const getUserBySessionId = getSessionUser;

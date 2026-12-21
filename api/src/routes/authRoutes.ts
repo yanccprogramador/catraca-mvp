@@ -7,3 +7,5 @@ export async function registerAuthRoutes(app: FastifyInstance) {
   app.post("/api/auth/logout", logoutUser);
   app.get("/api/auth/me", me);
 }
+
+export const authRoutes = registerAuthRoutes;

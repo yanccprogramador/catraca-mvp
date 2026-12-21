@@ -21,7 +21,8 @@ async function submit() {
     error.value = body?.error ?? "não foi possível entrar";
     return;
   }
-  await router.push("/");
+  const user = body.user ?? body;
+  await router.push(user.role === "organizer" ? "/organizer/events" : "/");
 }
 </script>
 

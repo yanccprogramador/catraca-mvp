@@ -63,3 +63,5 @@ export async function me(request: FastifyRequest, reply: FastifyReply) {
   }
   return reply.send(user);
 }
+
+export { SESSION_COOKIE };

@@ -7,6 +7,21 @@ export type PublicUser = {
   role: "participant" | "organizer";
 };
 
+export type SessionUser = PublicUser;
+
+export type PublicEvent = {
+  id: string;
+  name: string;
+  startsAt: string;
+  location: string;
+  capacity: number;
+  priceCents: number;
+};
+
+export type OrganizerEvent = PublicEvent & {
+  status: "draft" | "published" | "cancelled";
+};
+
 async function parseBody(response: Response) {
   if (response.status === 204) return null;
   const text = await response.text();
@@ -31,5 +46,5 @@ export async function fetchMe(): Promise<PublicUser | null> {
   const { response, body } = await apiFetch("/api/auth/me");
   if (response.status === 401) return null;
   if (!response.ok) throw new Error("falha ao ler sessão");
-  return body as PublicUser;
+  return (body.user ?? body) as PublicUser;
 }
