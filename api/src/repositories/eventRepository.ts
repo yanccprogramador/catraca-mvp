@@ -1,3 +1,4 @@
+import type pg from "pg";
 import { query } from "../db.js";
 import type { EventRecord, EventStatus } from "../types.js";
 
@@ -75,11 +76,11 @@ export async function findEventById(id: string): Promise<EventRecord | null> {
   return result.rows[0] ? toEvent(result.rows[0]) : null;
 }
 
-export async function updateEvent(event: EventRecord): Promise<EventRecord> {
+export async function updateEvent(event: EventRecord): Promise<EventRecord | null> {
   const result = await query<EventRow>(
     `UPDATE events
      SET name = $2, starts_at = $3, location = $4, capacity = $5, price_cents = $6, status = $7
-     WHERE id = $1
+     WHERE id = $1 AND status <> 'cancelled'
      RETURNING ${eventColumns}`,
     [
       event.id,
@@ -90,6 +91,22 @@ export async function updateEvent(event: EventRecord): Promise<EventRecord> {
       event.priceCents,
       event.status,
     ],
+  );
+  return result.rows[0] ? toEvent(result.rows[0]) : null;
+}
+
+export async function lockEventById(id: string, client: pg.PoolClient): Promise<EventRecord | null> {
+  const result = await client.query<EventRow>(
+    `SELECT ${eventColumns} FROM events WHERE id = $1 FOR UPDATE`,
+    [id],
+  );
+  return result.rows[0] ? toEvent(result.rows[0]) : null;
+}
+
+export async function markEventCancelled(id: string, client: pg.PoolClient): Promise<EventRecord> {
+  const result = await client.query<EventRow>(
+    `UPDATE events SET status = 'cancelled' WHERE id = $1 RETURNING ${eventColumns}`,
+    [id],
   );
   return toEvent(result.rows[0]);
 }

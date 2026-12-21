@@ -1,13 +1,16 @@
 import { randomBytes } from "node:crypto";
+import { withTransaction } from "../db.js";
 import { HttpError } from "../httpError.js";
 import {
   findEventById,
   insertEvent,
   listEventsByOrganizer,
   listPublishedEvents,
+  lockEventById,
+  markEventCancelled,
   updateEvent,
 } from "../repositories/eventRepository.js";
-import { countOccupiedSeats } from "../repositories/ticketRepository.js";
+import { countOccupiedSeats, settleTicketsForCancelledEvent } from "../repositories/ticketRepository.js";
 import { availableSeatsFor } from "./purchaseService.js";
 import type { EventRecord, OrganizerEvent, PublicEvent, SessionUser } from "../types.js";
 
@@ -93,7 +96,7 @@ export async function editOwnEvent(
 ): Promise<OrganizerEvent> {
   const event = await requireOwnedEvent(organizer, eventId);
   if (event.status === "cancelled") {
-    throw new HttpError(422, "invalid_event");
+    throw new HttpError(409, "event_cancelled");
   }
   assertFutureStart(input.startsAt);
   const occupied = await countOccupiedSeats(event.id);
@@ -108,14 +111,52 @@ export async function editOwnEvent(
     capacity: input.capacity,
     priceCents: input.priceCents,
   });
+  if (!updated) {
+    throw new HttpError(409, "event_cancelled");
+  }
   return toOrganizerEvent(updated);
 }
 
 export async function publishOwnEvent(organizer: SessionUser, eventId: string): Promise<OrganizerEvent> {
   const event = await requireOwnedEvent(organizer, eventId);
+  if (event.status === "cancelled") {
+    throw new HttpError(409, "event_cancelled");
+  }
   if (event.status !== "draft") {
     throw new HttpError(422, "invalid_event");
   }
   const published = await updateEvent({ ...event, status: "published" });
+  if (!published) {
+    throw new HttpError(409, "event_cancelled");
+  }
   return toOrganizerEvent(published);
+}
+
+export type CancellationResult = {
+  event: OrganizerEvent;
+  refundedTickets: number;
+  cancelledTickets: number;
+};
+
+export async function cancelOwnEvent(organizer: SessionUser, eventId: string): Promise<CancellationResult> {
+  const { event, settled } = await withTransaction(async (client) => {
+    const locked = await lockEventById(eventId, client);
+    if (!locked || locked.organizerId !== organizer.id) {
+      throw new HttpError(404, "not_found");
+    }
+    if (locked.status === "cancelled") {
+      throw new HttpError(409, "event_cancelled");
+    }
+    if (locked.status !== "published") {
+      throw new HttpError(409, "event_not_published");
+    }
+    const cancelled = await markEventCancelled(locked.id, client);
+    const settled = await settleTicketsForCancelledEvent(locked.id, client);
+    return { event: cancelled, settled };
+  });
+  return {
+    event: await toOrganizerEvent(event),
+    refundedTickets: settled.refunded,
+    cancelledTickets: settled.cancelled,
+  };
 }
