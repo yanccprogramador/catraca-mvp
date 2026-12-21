@@ -1,0 +1,12 @@
+{
+  "features": {
+    "F01": { "status": "pending", "latestEvaluation": null },
+    "F02": { "status": "pending", "latestEvaluation": null },
+    "F03": { "status": "pending", "latestEvaluation": null },
+    "F04": { "status": "pending", "latestEvaluation": null },
+    "F05": { "status": "pending", "latestEvaluation": null },
+    "F06": { "status": "pending", "latestEvaluation": null },
+    "F07": { "status": "pending", "latestEvaluation": null },
+    "F08": { "status": "pending", "latestEvaluation": null }
+  }
+}
